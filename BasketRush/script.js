@@ -6,7 +6,24 @@ const panel = document.querySelector("section");
 const button = document.querySelector("button");
 const scoreDisplay = document.querySelector("#score");
 const missedDisplay = document.querySelector("#misses");
+const BEST_SCORE_KEY = "basketrush-best-score";
 
+function getBestScore() {
+  try {
+    const saved = Number(localStorage.getItem(BEST_SCORE_KEY));
+    return Number.isFinite(saved) && saved > 0 ? saved : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function saveBestScore(newBest) {
+  try {
+    localStorage.setItem(BEST_SCORE_KEY, String(newBest));
+  } catch {
+    // Ignore storage errors so the game still works if storage is unavailable.
+  }
+}
 const fruitTypes = ["apple", "orange", "watermelon"];
 const images = {};
 const keys = new Set();
@@ -22,6 +39,7 @@ const basket = { x: 0, y: canvas.height - 100, width: 160, height: 90, speed: 70
 
 let state = "START";
 let score = 0;
+let bestScore = getBestScore();
 let missed = 0;
 let fruits = [];
 let spawnTimer = 0;
@@ -156,8 +174,13 @@ function gameLoop(time) {
 function endGame() {
   state = "GAME_OVER";
   keys.clear();
+  if (score > bestScore) {
+    bestScore = score;
+    saveBestScore(bestScore);
+  }
   document.querySelector("h1").innerHTML = "Game <span>Over</span>";
-  document.querySelector("#message").textContent = "Final score: " + score;
+  document.querySelector("#message").textContent =
+    "Final score: " + score + " • Best score: " + bestScore;
   button.textContent = "Restart Game";
   panel.hidden = false;
 }
