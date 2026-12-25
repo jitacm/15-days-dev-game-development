@@ -251,3 +251,9 @@ Include a brief answer to each question so another contributor can reproduce you
 - How can a reviewer test the change?
 - Which browsers and screen sizes did you check?
 - Are there edge cases or follow-up tasks still open?
+### First-Time Contributor Tips
+
+- **Start small:** Pick one focused item from the **Contribution Opportunities** table above (for example, improving keyboard focus visibility or adding a single catch indicator) rather than combining several mechanics in one PR.
+- **Check the coordinate system:** The canvas uses a fixed `960 × 540` internal coordinate system scaled by CSS. Keep collision and boundary checks tied to internal coordinates rather than screen pixels.
+- **Keep assets local:** All five SVG illustrations live in `assets/` (`basket.svg`, `apple.svg`, `orange.svg`, `watermelon.svg`, `background.svg`). Verify exact filenames and capitalization so the game loads cleanly without external requests.
+- **Document visual changes:** For styling or layout edits, note the browser and viewport size you tested alongside your PR description.
