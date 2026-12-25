@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BasketRush – Fruit Catcher Game</title>
+  <link rel="icon" href="assets/apple.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="field">
+      <canvas width="960" height="560" aria-label="BasketRush fruit garden"></canvas>
+      <div class="hud">
+        <div>Score <strong id="score">0</strong></div>
+        <div>Misses <strong id="misses">0 / 5</strong></div>
+      </div>
+      <section>
+        <div class="fruit">
+          <img src="assets/orange.svg" alt="">
+          <img src="assets/apple.svg" alt="">
+          <img src="assets/watermelon.svg" alt="">
+        </div>
+        <h1>Basket<span>Rush</span></h1>
+        <p id="message">Catch the fruit before it falls away!</p>
+        <button disabled>Loading…</button>
+      </section>
+    </div>
+    <footer>
+      <div><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> to move</div>
+      <div><b>+10</b> per catch</div>
+      <div><b>5</b> misses = game over</div>
+    </footer>
+  </main>
+</body>
+</html>

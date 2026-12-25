@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+ <linearGradient id="wood"><stop stop-color="#b65421"/><stop offset=".4" stop-color="#ffc051"/><stop offset=".75" stop-color="#ed872b"/><stop offset="1" stop-color="#a4441b"/></linearGradient>
+ <ellipse cx="80" cy="82" rx="64" ry="7" fill="#224923" opacity=".32"/>
+ <g stroke="#642f1d" stroke-width="5" stroke-linejoin="round">
+ <path d="M9 12L23 73Q80 89 137 73L151 12Z" fill="url(#wood)"/>
+ <path d="M32 17L42 76M56 17L60 79M80 17V80M104 17L100 79M128 17L118 76" stroke="#974314" stroke-width="3"/>
+ <path d="M4 12Q80 -6 156 12L154 27Q80 40 6 27Z" fill="#ffb239"/>
+ <ellipse cx="80" cy="12" rx="76" ry="9" fill="#883e1b"/>
+ <path d="M16 52Q80 65 144 52L141 64Q80 78 19 64Z" fill="#ed832b"/>
+ </g>
+ <path d="M12 23L48 27M25 59L43 62" stroke="#ffe38a" stroke-width="4" stroke-linecap="round"/>
+</svg>
