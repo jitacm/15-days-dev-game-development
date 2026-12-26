@@ -1,8 +1,16 @@
 "use strict";
 
-const symbols = ["🍎", "🍌", "🍇", "🍉", "🍓", "🍍", "🥝", "🍒"];
+const themes = {
+  fruits: ["🍎", "🍌", "🍇", "🍉", "🍓", "🍍", "🥝", "🍒"],
+  space: ["🚀", "🪐", "👽", "🛸", "☄️", "🌙", "⭐", "🛰️"],
+};
+
+let currentTheme = "fruits";
+let symbols = themes[currentTheme];
+
 const board = document.querySelector("#board");
 const action = document.querySelector("#action");
+const themeSelect = document.querySelector("#theme");
 const result = document.querySelector("dialog");
 const mismatchDelay = 800;
 
@@ -17,16 +25,29 @@ let mismatchTimer = null;
 
 function initializeGame() {
   // Listen on the board once. Replacing the cards won't add extra listeners.
-  board.addEventListener("click", event => {
+  board.addEventListener("click", (event) => {
     const button = event.target.closest(".card");
     if (button) flipCard(cards[Number(button.dataset.id)]);
   });
+
   action.addEventListener("click", () => {
     if (isGameActive) restartGame();
     else startGame();
   });
+
+  themeSelect.addEventListener("change", () => {
+    currentTheme = themeSelect.value;
+    symbols = themes[currentTheme];
+    if (isGameActive) {
+      restartGame();
+    } else {
+      cards = createCards();
+      renderBoard();
+    }
+  });
+
   document.querySelector("#again").addEventListener("click", restartGame);
-  result.addEventListener("cancel", event => event.preventDefault());
+  result.addEventListener("cancel", (event) => event.preventDefault());
 
   cards = createCards();
   renderBoard();
@@ -57,7 +78,10 @@ function createCards() {
   const deck = [...symbols, ...symbols];
   shuffleCards(deck);
   return deck.map((symbol, id) => ({
-    id, symbol, isFlipped: false, isMatched: false
+    id,
+    symbol,
+    isFlipped: false,
+    isMatched: false,
   }));
 }
 
@@ -80,7 +104,8 @@ function renderBoard() {
       <span class="inner" aria-hidden="true">
         <span class="face back">?</span>
         <span class="face front"></span>
-      </span>`;
+      </span>
+    `;
     button.querySelector(".front").textContent = card.symbol;
     board.append(button);
     updateCard(card);
@@ -92,7 +117,7 @@ function updateCard(card) {
   button.classList.toggle("revealed", card.isFlipped);
   button.classList.toggle("matched", card.isMatched);
   button.disabled = !isGameActive || card.isMatched;
-  const face = card.isFlipped ? card.symbol : "hidden";
+  const face = card.isFlipped ? card.symbol : "Hidden";
   const status = card.isMatched ? ", matched" : "";
   button.setAttribute("aria-label", `Card ${card.id + 1}, ${face}${status}`);
 }
@@ -151,7 +176,7 @@ function updateMoves() {
 }
 
 function updateMatchedPairs() {
-  document.querySelector("#pairs").textContent = matchedPairs + "/" + symbols.length;
+  document.querySelector("#pairs").textContent = `${matchedPairs}/${symbols.length}`;
 }
 
 function checkGameCompletion() {
