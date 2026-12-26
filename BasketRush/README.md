@@ -173,15 +173,7 @@ Use a current browser with JavaScript enabled and a keyboard for movement. Keep 
 
 Serve the directory containing BasketRush and open the path `/BasketRush/index.html` on that server. If BasketRush itself is the server root, open `/index.html`. Refresh the page after saving changes.
 
-### Troubleshooting
 
-| Symptom | What to check |
-| --- | --- |
-| The garden or a fruit is missing | Check all five SVG filenames, including capitalization, and their paths relative to index.html. |
-| The button stays on Loading | Confirm JavaScript is enabled and script.js is present. Check the browser console for the first error. |
-| The basket does not move | Start a round, focus the game window and press an arrow key. A touch-only screen cannot steer the basket. |
-| A fruit passes the basket without scoring | Watch the fruit center as its bottom crosses the rim. Overlapping the basket later does not count. |
-| Changes appear stale | Reload the page and confirm the browser is displaying the copy you edited. |
 
 ## Future Enhancements
 
@@ -227,27 +219,3 @@ For a first contribution, try a single illustration or a focused interface impro
 7. **Update the documentation.** If controls or rules change, update the on-screen instructions and the relevant README sections together.
 8. **Open a pull request.** Summarize the change, link the related issue if available and include test results. Add a screenshot or short recording for visual changes. Mention any known limitations.
 
-### Testing checklist
-
-- [ ] Open the page and verify all five illustrations appear.
-- [ ] Start a round and verify both counters begin at zero.
-- [ ] Hold each movement key against an edge, then reverse direction.
-- [ ] Hold opposite directions together, release one key and check that movement resumes correctly.
-- [ ] Observe several spawns and confirm positions vary while speed remains constant.
-- [ ] Catch each fruit type and verify exactly 10 points per catch.
-- [ ] Move underneath a fruit after it passes the rim and verify no late points are awarded.
-- [ ] Let four fruits leave the field and confirm the round continues.
-- [ ] Miss a fifth fruit and compare the final score with the scoreboard.
-- [ ] Restart several times and check the basket position, counters, fall speed and spawn interval.
-- [ ] Resize the window and verify the canvas proportions and readable controls.
-- [ ] Check the browser console for errors and confirm the game loads without external requests.
-
-### Pull request description
-
-Include a brief answer to each question so another contributor can reproduce your result.
-
-- What changed for the player?
-- Which files or game mechanics are affected?
-- How can a reviewer test the change?
-- Which browsers and screen sizes did you check?
-- Are there edge cases or follow-up tasks still open?

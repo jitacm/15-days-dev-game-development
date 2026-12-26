@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MemoryFlip – Memory Card Matching Game</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <img src="assets/favicon.svg" width="68" height="68" alt="">
+        <h1>Memory<span>Flip</span></h1>
+      </div>
+      <p>Find all eight fruit pairs in as few moves as possible.</p>
+      <div class="instructions">
+        <h2>How to play</h2>
+        <ol>
+          <li>Flip two cards per move.</li>
+          <li>Matching fruit stays visible.</li>
+          <li>Remember where the others hide!</li>
+        </ol>
+      </div>
+      <button id="action" class="primary">Start Game</button>
+    </header>
+    <section class="play" aria-label="Memory game">
+      <div class="stats">
+        <div>Moves <strong id="moves">0</strong></div>
+        <div>Matched pairs <strong id="pairs">0/8</strong></div>
+      </div>
+      <div id="board" aria-label="Fruit cards" role="group"></div>
+    </section>
+    <dialog aria-labelledby="win">
+      <img src="assets/favicon.svg" width="74" height="74" alt="">
+      <h2 id="win">Congratulations!</h2>
+      <p>You matched all the cards!</p>
+      <div class="stats">
+        <div>Total moves <strong id="total"></strong></div>
+        <div>Pairs matched <strong>8/8</strong></div>
+      </div>
+      <button id="again" class="primary">Play Again</button>
+    </dialog>
+  </main>
+</body>
+</html>
