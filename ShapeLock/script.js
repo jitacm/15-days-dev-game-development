@@ -101,7 +101,21 @@ function checkLevelCompletion() {
   get("controls").hidden = true;
   get("go").hidden = false;
   get("go").textContent = final ? "Play Again" : "Next Level";
-  get("note").textContent = final ? "All shapes locked! Final score " + score : "Level complete!";
+  get("note").textContent = (final ? "All shapes locked! Final score " + score : "Level complete!") + bestText();
+}
+
+// Fewest moves per level, kept in this browser when storage is available.
+function bestText() {
+  const key = "shapelock.best." + level;
+  let best = moves;
+  try {
+    const saved = Number(localStorage.getItem(key));
+    if (saved > 0 && saved < best) best = saved;
+    localStorage.setItem(key, best);
+  } catch {
+    return "";
+  }
+  return " Best for this level: " + best + " moves.";
 }
 
 function loadLevel(index) {
