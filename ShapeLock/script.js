@@ -141,7 +141,8 @@ function initializeGame() {
   });
   document.addEventListener("keydown", event => {
     const key = event.key === "R" ? "r" : event.key;
-    if (playing && Object.hasOwn(actions,key) && !event.ctrlKey && !event.metaKey) {
+    const shortcut = event.ctrlKey || event.metaKey || event.altKey;
+    if (playing && Object.hasOwn(actions,key) && !shortcut) {
       event.preventDefault();
       actions[key]();
     }

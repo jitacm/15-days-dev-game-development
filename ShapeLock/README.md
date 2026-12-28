@@ -99,7 +99,7 @@ Coordinates start at the upper left. Positive x goes right and positive y goes d
 
 ## Game Controls
 
-Click or tap a solid piece to select it. Use the arrow keys or direction buttons to move. Press **R** or tap **↻ 90°** to turn clockwise. Restart Level is available during play. On a phone, the controls sit beneath the board.
+Click or tap a solid piece to select it. Use the arrow keys or direction buttons to move. Press **R** or tap **↻ 90°** to turn clockwise. Browser shortcuts that use Ctrl, Alt or Cmd, such as **Alt+←** for Back, are left alone. Restart Level is available during play. On a phone, the controls sit beneath the board.
 
 ## Game Rules
 
