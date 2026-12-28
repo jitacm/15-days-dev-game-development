@@ -1,33 +1,36 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TargetTap – Precision and Reflex Challenge</title>
+  <title>TargetTap — Precision and Reflex Challenge</title>
   <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
-  
   <script defer src="script.js"></script>
 </head>
+
 <body>
-<main>
-  <header><h1>Target<span>Tap</span></h1><b id="clock">30.0 s</b></header>
-  <div class="meters">
-    <div>Score<strong id="score">0</strong></div>
-    <div>Hits<strong id="hits">0</strong></div>
-    <div>Misses<strong id="misses">0</strong></div>
-    <div>Accuracy<strong id="accuracy">0%</strong></div>
-  </div>
-  <section>
-    <canvas width="840" height="480" aria-label="Target field"></canvas>
-    <article id="panel">
-      <img src="assets/favicon.svg" width="68" height="68" alt="">
-      <h2 id="heading">Make every tap count.</h2>
-      <p id="summary">Hit the bullseye. Each hit moves the target.</p>
-      <button id="start">Start Game</button>
-    </article>
-  </section>
-  <footer><span>● Center 30</span> ◉ Middle 20　◎ Outer 10 <button id="reset" hidden>Restart</button></footer>
-</main>
+  <main>
+    <header><h1>Target<span>Tap</span></h1><b id="clock">30.0 s</b></header>
+    <div class="meters">
+      <div>Score<strong id="score">0</strong></div>
+      <div>Hits<strong id="hits">0</strong></div>
+      <div>Misses<strong id="misses">0</strong></div>
+      <div>Accuracy<strong id="accuracy">0%</strong></div>
+      <div>Reaction<strong id="reaction">--</strong></div>
+    </div>
+    <section>
+      <canvas width="840" height="480" aria-label="Target field"></canvas>
+      <article id="panel">
+        <img src="assets/favicon.svg" width="60" height="60" alt="">
+        <h2 id="heading">Make every tap count.</h2>
+        <p id="summary">Hit the bullseye. Each hit moves the target.</p>
+        <button id="start">Start Game</button>
+      </article>
+    </section>
+    <footer><span>Center 30 • Middle 20 • Outer 10</span><button id="reset" hidden>Restart</button></footer>
+  </main>
 </body>
+
 </html>
