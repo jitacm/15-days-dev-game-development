@@ -31,7 +31,7 @@ The materials depot sells wood, metal and plastic by the unit. The timber press 
 
 ## Existing Features
 
-- One-unit purchase buttons show each material price.
+- Purchase buttons buy 1, 5, 10 or 25 units and show the total cost.
 - Machine cards show requirements, durations, operating state and progress.
 - Active gears rotate while jobs are running.
 - Sale controls activate when finished stock is available.
@@ -60,6 +60,9 @@ FactoryFlow/
 ├── README.md
 ├── CONTRIBUTING.md
 ├── machines.js
+├── purchasing.js
+├── tests/
+│   └── purchasing.test.js
 └── assets/
     └── favicon.svg
 ```
@@ -75,6 +78,8 @@ FactoryFlow/
 | `README.md` | Player guide, design notes, and reproducible gameplay checks. |
 | `CONTRIBUTING.md` | Development workflow, review expectations, and a catalogue of proposed changes. |
 | `machines.js` | Material prices, product recipes, durations, and machine records. |
+| `purchasing.js` | Batch sizes, batch cost and purchase rules, without page code. |
+| `tests/purchasing.test.js` | Automated checks for the purchase rules. |
 
 ## Game Architecture
 
@@ -92,7 +97,8 @@ The recipe describes one production run. Quantity refers to unsold output. Mater
 
 | Function and parameters | Purpose | Returns |
 | --- | --- | --- |
-| `purchaseMaterial(item)` | Buy a single unit when affordable. | No return value |
+| `purchaseMaterial(item)` | Buy the chosen batch when all of it is affordable. | No return value |
+| `quotePurchase(price, quantity, coins)` | Price a batch and check it against the balance. | Cost and whether it is allowed |
 | `checkMaterialAvailability(product)` | Check the complete recipe. | Boolean |
 | `startProduction(machine)` | Consume ingredients and record the deadline. | No return value |
 | `updateProductionProgress()` | Refresh active jobs. | No return value |
@@ -108,7 +114,8 @@ Use a mouse or tap the visible Buy, Start Production and Sell buttons. Standard 
 
 ## Game Rules
 
-- Wood costs 10, metal 20 and plastic 15 coins each.
+- Wood costs 10, metal 20 and plastic 15 coins each. Larger batches have no discount.
+- A batch is bought in full or not at all. Restarting returns the batch size to one unit.
 - A box consumes two wood and one metal for five seconds.
 - A container consumes two plastic and one metal for eight seconds.
 - Only finished inventory can be sold.
@@ -157,7 +164,10 @@ A supplier system could compare unit prices and delivery delays. A queue would r
 | Start both machines together. | The box finishes first and the container continues. |
 | Reset during production. | No old product appears later. |
 | Sell the final unit twice. | Only the first sale increases cash. |
+| Choose 25 units with 1,000 coins and buy metal twice. | Stock is 50, the balance is 0 and the factory stops because no recipe is ready. |
+| Choose 25 units with fewer than 250 coins. | Buy buttons are disabled and a hint suggests a smaller batch. |
 
+Run `node --test` from this folder to check the purchase rules. It needs Node.js 18 or newer and no packages.
 ## Contribution Guidelines
 
 See the [contribution guide](CONTRIBUTING.md) for 35 proposed improvements, local Git commands, and review checks. Contributions can span mechanics, visuals, tests, and documentation. New proposals are welcome. When reporting a problem, include the starting state, the exact actions you took, and the result you expected.

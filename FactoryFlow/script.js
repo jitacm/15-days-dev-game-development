@@ -38,10 +38,16 @@ function createStation(machine) {
   get("machines").append(station);
 }
 
+function batchQuantity() {
+  return Number(get("batch").value);
+}
+
 function purchaseMaterial(item) {
-  if (!active || balance < item.price) return;
-  balance -= item.price;
-  item.quantity++;
+  const quantity = batchQuantity();
+  const {cost, allowed} = quotePurchase(item.price,quantity,balance);
+  if (!active || !allowed) return;
+  balance -= cost;
+  item.quantity += quantity;
   updateInventory();
 }
 
@@ -123,10 +129,15 @@ function updateInventory() {
       machine.finish = 0;
     }
   }
+  const quantity = batchQuantity();
+  get("batch").disabled = !active;
+  get("batch-hint").textContent = active ? batchHint(materials.map(item => item.price),quantity,balance) : "";
   for (const item of [...materials,...products]) {
     get(item.id).textContent = item.quantity;
     const raw = materials.includes(item);
-    get("trade-"+item.id).disabled = !active || (raw ? balance < item.price : item.quantity === 0);
+    const button = get("trade-"+item.id);
+    if (raw) button.textContent = purchaseLabel(item.price,quantity);
+    button.disabled = !active || (raw ? !quotePurchase(item.price,quantity,balance).allowed : item.quantity === 0);
   }
   for (const machine of machines) {
     drawMachine(machine);
@@ -139,6 +150,7 @@ function resetFactory() {
   frame = null;
   active = true;
   balance = 1000;
+  get("batch").value = "1";
   for (const item of [...materials,...products]) item.quantity = 0;
   for (const machine of machines) {
     machine.running = false;
@@ -151,6 +163,8 @@ function resetFactory() {
 }
 
 function initializeFactory() {
+  get("batch").append(...batchSizes.map(size => new Option(size,size)));
+  get("batch").onchange = updateInventory;
   materials.forEach(item => createInventoryRow(item,true));
   products.forEach(item => createInventoryRow(item,false));
   machines.forEach(createStation);
