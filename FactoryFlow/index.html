@@ -7,6 +7,7 @@
   <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
   <script defer src="machines.js"></script>
+  <script defer src="purchasing.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body>
@@ -22,7 +23,9 @@
   </section>
   <section class="supply">
     <h2>Materials depot</h2>
+    <label class="line">Units per purchase <select id="batch" disabled></select></label>
     <div id="materials"></div>
+    <p id="batch-hint" role="status"></p>
   </section>
   <section class="floor">
     <h2>Production floor</h2>
