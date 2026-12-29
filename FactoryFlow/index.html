@@ -3,35 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FactoryFlow – Industrial Production Management Game</title>
+  <title>FactoryFlow — Industrial Production Management Game</title>
   <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
   <script defer src="machines.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body>
-<header>
-  <h1><img src="assets/favicon.svg" width="36" alt=""> FactoryFlow</h1>
-  <div>Balance <strong id="balance">1,000</strong> / 5,000 coins</div>
-</header>
-<main>
-  <section class="intro">
-    <div><h2 id="title">Run the workshop</h2>
-    <p id="notice" role="status">Buy materials, run both stations and sell finished goods to reach 5,000 coins.</p></div>
-    <button id="reset">Start Factory</button>
-  </section>
-  <section class="supply">
-    <h2>Materials depot</h2>
-    <div id="materials"></div>
-  </section>
-  <section class="floor">
-    <h2>Production floor</h2>
-    <div id="machines"></div>
-  </section>
-  <section class="stock">
-    <h2>Shipping dock</h2>
-    <div id="products"></div>
-  </section>
-</main>
+  <header>
+    <h1><img src="assets/factory.svg" width="36" alt=""> FactoryFlow</h1>
+    <div class="balance"><strong id="balance">1,000</strong> / 5,000 coins</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h2 id="title">Run the workshop</h2>
+        <p id="notice" role="status">Buy materials, run the stations and sell finished goods to reach 5,000 coins.</p>
+      </div>
+      <button id="reset">Restart factory</button>
+    </section>
+    <section class="supply">
+      <h2>Materials depot</h2>
+      <div id="materials"></div>
+    </section>
+    <section class="floor">
+      <h2>Production floor</h2>
+      <div id="machines"></div>
+    </section>
+    <section class="stock">
+      <h2>Shipping dock</h2>
+      <div id="products"></div>
+    </section>
+  </main>
 </body>
 </html>
