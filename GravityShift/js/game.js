@@ -25,7 +25,8 @@ export function create(data) {
       x: 916,
       y: 452
     },
-    delay: 0
+    delay: 0,
+    reboots: 0
   };
 }
 export function update(s, k, key, dt) {
@@ -48,12 +49,13 @@ export function update(s, k, key, dt) {
   if (p.trail.length > 16) p.trail.shift();
   if (s.spikes.some(([x, side, w]) => overlaps(p, [x, side === 1 ? 456 : 60, w, 24], 13))) {
     s.delay = .55;
+    s.reboots++;
     s.sound = 'hit';
     return;
   }
   if (collect(s) && distance(p, s.exit) < 35) {
     s.result = 'win';
-    s.message = 'G-17 restored the exit circuit.';
+    s.message = 'G-17 restored the exit circuit. Reboots: ' + s.reboots;
   }
 }
-export const status = s => [s.name, '◆ ' + (s.crystals.length - s.gems.length) + ' / ' + s.crystals.length, s.delay > 0 ? 'Rebooting…' : s.p.gravity > 0 ? 'Gravity ↓' : 'Gravity ↑'];
+export const status = s => [s.name, '◆ ' + (s.crystals.length - s.gems.length) + ' / ' + s.crystals.length, s.delay > 0 ? 'Rebooting…' : s.p.gravity > 0 ? 'Gravity ↓' : 'Gravity ↑', 'Reboots ' + s.reboots];

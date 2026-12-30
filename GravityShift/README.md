@@ -12,7 +12,7 @@ _Turn the ceiling into your next landing._
 
 ## Overview
 
-Reactor Entry has three crystals, Inverted Chamber has five and Unstable Core has six. The HUD names the room and shows the collected count and acceleration direction. Horizontal momentum survives a flip. Release the movement key to brake. A spike hit briefly suspends play, then restores the robot at the entrance. A manual restart also restores the crystals.
+Reactor Entry has three crystals, Inverted Chamber has five and Unstable Core has six. The HUD names the room and shows the collected count, acceleration direction and reboots in this attempt. Horizontal momentum survives a flip. Release the movement key to brake. A spike hit briefly suspends play, then restores the robot at the entrance. A manual restart also restores the crystals.
 
 ## Problem statement
 
@@ -187,10 +187,10 @@ Serve [tests/index.html](tests/index.html) alongside the game. Check the PASS li
 | GR-02 | Flip | Hold Space | Exactly one gravity change |
 | GR-03 | Ceiling | Reverse above clear space | Feet settle against ceiling |
 | GR-04 | Energy | Touch a crystal twice | Count increases only once |
-| GR-05 | Spikes | Touch red teeth | Entrance reboot preserves energy |
+| GR-05 | Spikes | Touch red teeth | Entrance reboot preserves energy and adds one to Reboots |
 | GR-06 | Lift | Stand on a moving surface | Robot follows its motion |
 | GR-07 | Exit | Reach a portal with crystals left | Room stays active |
-| GR-08 | Completion | Enter a charged portal | Results show elapsed time |
+| GR-08 | Completion | Enter a charged portal | Results show elapsed time and reboots |
 | GR-09 | Start | Use the main play button | Game HUD and field appear |
 | GR-10 | Instructions | Open help and return | Menu remains usable |
 | GR-11 | Pause | Press Escape during motion | Simulation freezes |
