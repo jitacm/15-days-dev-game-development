@@ -28,6 +28,8 @@ header{padding:0 112px 0 10px;min-height:56px}
 
 #stats span:nth-child(even){color:white}
 
+#stats span:nth-child(5){min-width:13ch;text-align:center}
+
 progress{height:10px;width:80px;accent-color:var(--accent)}
 
 footer{min-height:48px;touch-action:none}

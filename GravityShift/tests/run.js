@@ -1,5 +1,7 @@
 import { create, update, status } from '../js/game.js';
 import { load } from '../js/settings.js';
+import { blank, clean, add, target, compare, describe } from '../js/records.js';
+import { read, save } from '../js/storage.js';
 const levels = await load();
 let count = 0;
 function check(name, value) {
@@ -49,4 +51,55 @@ s.p.x = 914;
 tick();
 check('Result shows reboots', s.result === 'win' && s.message.endsWith('Reboots: 2'));
 check('Restart clears reboots', create(levels[0]).reboots === 0);
+
+// Crystal splits
+s = create(levels[0]);
+s.p.x = 150;
+tick();
+check('Crystal records a split', s.splits.length === 1 && s.splits[0] === s.clock);
+check('No comparison without a best run', !status(s).some(text => text.startsWith('Best')));
+s.p.x = 264;
+tick();
+const hitAt = s.clock;
+for (let i = 0; i < 30; i++) tick();
+check('Clock runs during a reboot', s.clock > hitAt && s.delay > 0);
+s = create(levels[0], [1, 2, 3]);
+for (let i = 0; i < 59; i++) tick();
+check('Comparison waits for a crystal', status(s).includes('Best —'));
+s.p.x = 150;
+tick();
+check('Comparison shows the lead', status(s).includes('Best −0.50 s'));
+
+// Run records
+const run = (time, reboots, splits = [1, 2, 3]) => ({ time, reboots, splits });
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const first = add(0, blank(), run(10, 2));
+check('First clear is stored', first.best === 10 && same(first.record, { runs: 1, fewest: 2, reboots: 2, splits: [1, 2, 3] }));
+const slower = add(first.best, first.record, run(12, 0, [4, 5, 6]));
+check('Slower clean run keeps the best time', slower.best === 10 && slower.record.reboots === 2 && same(slower.record.splits, [1, 2, 3]));
+check('Slower clean run lowers fewest reboots', slower.record.fewest === 0 && slower.record.runs === 2);
+const faster = add(slower.best, slower.record, run(9, 1, [1, 2, 4]));
+check('Faster run replaces its own details', faster.best === 9 && faster.record.reboots === 1 && faster.record.fewest === 0 && same(faster.record.splits, [1, 2, 4]));
+check('Equal time is not a new best', !add(9, faster.record, run(9, 5)).faster);
+const old = add(8, blank(), run(9, 1));
+check('Time from an older version is kept', old.best === 8 && old.record.reboots === null && old.record.fewest === 1);
+check('Splits need a matching room', target(9, faster.record, 3).length === 3 && !target(9, faster.record, 4).length && !target(0, faster.record, 3).length);
+check('Result names a first clear', compare(0, run(10, 2), first) === 'First clear of this room');
+check('Result shows a gain', compare(10, run(9, 1), faster).startsWith('New best time (−1.00 s)'));
+check('Result shows a loss', compare(10, run(12, 0), slower) === 'Best time 10.00 s (+2.00 s)\nFewest reboots so far: 0');
+check('Records list a room', describe('Lab', 9, faster.record) === 'Lab\nBest 9.00 s with 1 reboot · Fewest reboots 0 · 3 clears');
+check('Records list an old time', describe('Lab', 8, blank()) === 'Lab\nBest 8.00 s');
+check('Records list an empty room', describe('Lab', 0, blank()).endsWith('Not cleared yet'));
+
+// Saved data. A separate key leaves the player's own records alone.
+const bad = [null, 5, 'x', [], { runs: -1, fewest: 1.5, reboots: '2', splits: 'abc' }, { splits: [2, 1] }, { splits: [1, null] }, { splits: Array(51).fill(1) }];
+check('Damaged records are reset', bad.every(value => same(clean(value), blank())));
+const key = 'GravityShift tests';
+save(key, { muted: true, best: [9], records: [faster.record] });
+check('Records survive saving', same(read(key), { muted: true, best: [9], records: [faster.record] }));
+localStorage.setItem(key, '{"muted":false,"best":[7.5,null]}');
+check('Older saves still load', same(read(key), { muted: false, best: [7.5, 0], records: [] }));
+localStorage.setItem(key, '{broken');
+check('Broken saves start empty', same(read(key), { muted: false, best: [], records: [] }));
+localStorage.removeItem(key);
 document.title = count + ' passed';

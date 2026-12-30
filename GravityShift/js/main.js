@@ -3,6 +3,7 @@ import { create, update, status } from './game.js';
 import { draw } from './renderer.js';
 import { listen } from './input.js';
 import { read, save } from './storage.js';
+import { blank, add, target, compare, describe } from './records.js';
 import { play, enable, ambience } from './audio.js';
 const select = id => document.querySelector(id);
 const canvas = select('canvas'),
@@ -60,16 +61,31 @@ function show(next, title, copy, choices, foot = '') {
   }
 }
 const best = i => preferences.best[i] ? info.wave ? 'Wave ' + preferences.best[i] : preferences.best[i].toFixed(2) + ' s' : '—';
+const record = i => preferences.records[i] || blank();
+function records() {
+  const choices = [['Back', menu]];
+  if (preferences.best.some(Boolean)) choices.push(['Clear records', confirmClear]);
+  show('records', 'Records', levels.map((data, i) => describe(data.name, preferences.best[i], record(i))).join('\n\n'), choices);
+}
+function confirmClear() {
+  show('records', 'Clear records?', 'This removes the times, reboots and clears of every room. It cannot be undone.', [['Keep records', records], ['Clear', () => {
+    preferences.best = [];
+    preferences.records = [];
+    save(info.title, preferences);
+    records();
+  }]]);
+}
 function menu() {
   const choices = [[info.start, () => start(0)]];
   if (info.select) choices.push([info.select, () => show('select', info.select, '', [...levels.map((data, i) => [data.name + '  ·  ' + best(i), () => start(i)]), ['Back', menu]])]);
+  choices.push(['Records', records]);
   if (info.extra) choices.push([info.extra, () => show('help', info.extra, info.detail, [['Back', menu]])]);
   choices.push([info.help, () => show('help', info.help, '<img class="portrait" src="assets/characters/portrait.webp" alt="">' + info.rules + '\n\n' + info.controls + '\nR restarts. Escape pauses. Use the buttons below the field on touchscreens.', [['Back', menu], [info.start, () => start(0)]])]);
   show('menu', '<img src="assets/logo.svg" alt="' + info.title + '">', info.story, choices, '<small>BEST &nbsp; ' + levels.map((_, i) => best(i)).join(' / ') + '</small>');
 }
 function start(i) {
   index = i;
-  session = create(JSON.parse(JSON.stringify(levels[i])));
+  session = create(JSON.parse(JSON.stringify(levels[i])), info.wave ? [] : target(preferences.best[i], record(i), levels[i].crystals.length));
   elapsed = 0;
   transition('playing');
   resize();
@@ -81,12 +97,20 @@ function toggle() {
 }
 function finish() {
   const won = session.result === 'win';
-  if (won && !info.wave) preferences.best[index] = Math.min(preferences.best[index] || Infinity, elapsed);
+  let news = '';
+  if (won && !info.wave) {
+    const previous = preferences.best[index];
+    const run = { time: elapsed, reboots: session.reboots, splits: session.splits };
+    const result = add(previous, record(index), run);
+    preferences.best[index] = result.best;
+    preferences.records[index] = result.record;
+    news = '\n' + compare(previous, run, result);
+  }
   save(info.title, preferences);
   fx(session.result);
   const choices = [['Restart', () => start(index)], ['Main menu', menu]];
   if (won && index + 1 < levels.length) choices.unshift(['Next · ' + levels[index + 1].name, () => start(index + 1)]);
-  show(won ? 'won' : 'lost', won ? info.win : info.loss, session.message + '\n' + levels[index].name + ' · ' + elapsed.toFixed(2) + ' s', choices);
+  show(won ? 'won' : 'lost', won ? info.win : info.loss, session.message + '\n' + levels[index].name + ' · ' + elapsed.toFixed(2) + ' s' + news, choices);
 }
 select('#pause').onclick = e => {
   e.currentTarget.blur();

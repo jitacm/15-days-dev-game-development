@@ -30,6 +30,10 @@ Collect every mint crystal, then enter the green portal. Spikes reboot G-17 at t
 
 Restart rebuilds the current session from its original configuration. Fastest completion time per scenario and sound preference are saved locally under `GravityShift`. A dash means there is no saved result.
 
+**Records** lists the best time of each room, the reboots in that run, the fewest reboots in any run and the number of clears. **Clear records** asks before it removes them. The sound preference stays.
+
+After the first clear, the HUD compares each crystal with your best run. **Best −0.50 s** means you reached this number of crystals half a second sooner. A dash is shown until the first crystal. Crystals can be collected in any order. The results screen shows the difference from the previous best time.
+
 ## Controls
 
 | Input | Action |
@@ -122,6 +126,7 @@ GravityShift/
     physics.js
     platforms.js
     player.js
+    records.js
     renderer.js
     settings.js
     storage.js
@@ -148,6 +153,7 @@ The entry page links the shared layout within this folder, its theme and respons
 | [physics.js](js/physics.js) | Integrate acceleration and velocity |
 | [platforms.js](js/platforms.js) | Assemble surfaces, carry riders and resolve penetration |
 | [player.js](js/player.js) | Spawn the robot and change gravity |
+| [records.js](js/records.js) | Check saved records, add a finished run and word the comparisons |
 | [renderer.js](js/renderer.js) | Draw the current scene without changing gameplay |
 | [settings.js](js/settings.js) | Define controls, asset manifest and validated JSON loading |
 | [storage.js](js/storage.js) | Read and save preferences with in-memory fallback |
@@ -172,6 +178,19 @@ export function accelerate(p, k, dt) {
 [level1](levels/level1.json) · [level2](levels/level2.json) · [level3](levels/level3.json)
 
 Each file names a room. Crystals are center pairs, ledges and lifts are [left, top, width, height], and spikes use [left, surface sign, width]. Positive means floor. The two outer slabs occupy y = 0–60 and 480–540. A lift oscillates 105 units above and below its initial y. Screen space is 960 × 540 with positive x to the right and positive y down. Pointer coordinates are converted from the displayed canvas bounds. The backing store scales with device density.
+
+### Saved records
+
+`best` holds one time in seconds per room, as before. `records` holds an entry in the same order:
+
+| Field | Meaning |
+| --- | --- |
+| runs | Clears since records were added |
+| fewest | Fewest reboots in any clear, or null |
+| reboots | Reboots in the fastest clear, or null when the time comes from an older version |
+| splits | Seconds at each crystal in the fastest clear |
+
+Values that fail the checks are reset one by one. Splits are ignored when the room has a different number of crystals. The clock includes reboot delays and stops while the game is paused.
 
 ## Design
 
@@ -200,6 +219,10 @@ Serve [tests/index.html](tests/index.html) alongside the game. Check the PASS li
 | GR-15 | Rotation | Change viewport orientation | Field preserves its proportions |
 | GR-16 | Touch | Tap the lower action controls | Matching keyboard action occurs |
 | GR-17 | Focus | Switch tabs while playing | Pause screen appears |
+| GR-18 | First clear | Finish a room with no saved time | Results say First clear of this room |
+| GR-19 | Pace | Play the same room again | HUD shows the difference from the best run at each crystal |
+| GR-20 | Records | Open Records and reload | Times, reboots and clears stay the same |
+| GR-21 | Clear records | Choose Clear records, then Keep records | Nothing is removed |
 
 ### Browser compatibility
 
