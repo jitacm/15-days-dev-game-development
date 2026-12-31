@@ -98,7 +98,8 @@ select('#restart').onclick = e => {
 };
 select('#pad').innerHTML = info.pad.map(([key, label]) => '<button data-key="' + key + '">' + label + '</button>').join('');
 const input = listen(canvas, key => {
-  if (key === 'pause') toggle();
+  if (key === 'm') sound.click();
+  else if (key === 'pause') toggle();
   else if (key === 'r' && ['playing', 'paused', 'lost', 'won'].includes(state)) start(index);
   else if (state === 'playing' && actions.length < 12) actions.push(key);
 }, (x, y) => {

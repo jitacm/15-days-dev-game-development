@@ -14,7 +14,7 @@ export function listen(canvas, press, point) {
   }
   window.addEventListener('keydown', e => {
     const key = codes[e.key] || e.key.toLowerCase();
-    if (!['a', 's', 'w', 'd', 'q', 'r', 'space', 'e', 'pause', '1', '2', '3', 'enter'].includes(key) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!['a', 's', 'w', 'd', 'q', 'r','m','space', 'e', 'pause', '1', '2', '3', 'enter'].includes(key) || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.tagName === 'BUTTON' && ['enter', 'space'].includes(key)) return;
     e.preventDefault();
     if (!e.repeat) down(e.code, key);

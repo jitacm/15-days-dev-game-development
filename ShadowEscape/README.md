@@ -34,7 +34,7 @@ Restart rebuilds the current session from its original configuration. Fastest co
 
 | Input | Action |
 | --- | --- |
-| Keyboard | WASD or arrows move. E collects or unlocks. |
+| Keyboard | WASD or arrows move. E collects or unlocks.M toggles sound.|
 | Escape / R | Pause or resume / restart |
 | Mouse | Click menu choices, sound, pause or restart. Use the lower controls as an alternative to keys. |
 | Touch | ←, ↑, →, ↓, Use. Hold movement buttons and tap actions. |
