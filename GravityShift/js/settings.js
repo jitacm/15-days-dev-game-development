@@ -21,7 +21,7 @@ export const files = {
   "gem": "objects/gem.svg",
   "spike": "objects/spike.svg"
 };
-const paths = ["levels/level1", "levels/level2", "levels/level3"];
+const paths = ["levels/level1", "levels/level2", "levels/level3" , "levels/level4"];
 export async function load() {
   const parts = await Promise.all(paths.map(async path => {
     const response = await fetch(new URL('../' + path + '.json', import.meta.url));
