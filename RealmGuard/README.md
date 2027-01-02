@@ -214,6 +214,10 @@ Serve [tests/index.html](tests/index.html) alongside the game. Check the PASS li
 | RE-16 | Touch | Tap the lower action controls | Matching keyboard action occurs |
 | RE-17 | Focus | Switch tabs while playing | Pause screen appears |
 
+### Local Verification Note 
+
+-VErified 'index.html' and all 8 simulation test in 'tests/index.html' ('PASS') via Live Server.
+
 ### Browser compatibility
 
 Target current Chrome, Edge, Firefox and Safari, including mobile Chrome and Safari. Simulation checks ran in a JavaScript runtime. Desktop browsers and physical mobile devices have not been visually verified. On narrow screens, landscape orientation can give a wider view.
