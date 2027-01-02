@@ -45,4 +45,15 @@ check('Unsafe docking', !s.result);
 s.speed = 50;
 interact(s);
 check('Dock', s.result === 'win');
+
+const b = create(levels[0]);
+b.p.x = 560;
+update(b, {}, false, 1 / 120);
+check('Boundary', Boolean(b.result) && b.result !== 'win');
+
+const f = create(levels[0]);
+f.p.fuel = 0;
+update(f, {}, false, 1 / 120);
+check('Empty fuel', Boolean(f.result) && f.result !== 'win');
+
 document.title = count + ' passed';
